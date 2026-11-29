@@ -14,6 +14,7 @@ public class AnimationPlayer : MonoBehaviour
     [SerializeField] private string isDeathParam = "isDeath";
     [SerializeField] private string punchParam = "Punch";
     [SerializeField] private string pickUpBodyParam = "PickUpBody";
+    [SerializeField] private string throwParam = "Throw";
     [SerializeField] private string handGunLayer = "HandGun";
     [SerializeField] private string rifleLayer = "Rifle";
     [SerializeField] private float doorInteractTime = 2.5f;
@@ -86,6 +87,11 @@ public class AnimationPlayer : MonoBehaviour
         animator.SetTrigger(pickUpBodyParam);
     }
 
+    public void Throw()
+    {
+        animator.SetTrigger(throwParam);
+    }
+
     public void ActiveBaseLayer()
     {
         int handGunIndex = animator.GetLayerIndex(handGunLayer);
@@ -130,4 +136,11 @@ public class AnimationPlayer : MonoBehaviour
         return drinkingTime;
     }
 
+    //private void Update()
+    //{
+    //    if(Input.GetKeyDown(KeyCode.B))
+    //    {
+    //        Throw();
+    //    }
+    //}
 }
