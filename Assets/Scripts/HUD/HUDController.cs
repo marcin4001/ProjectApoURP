@@ -239,6 +239,8 @@ public class HUDController : MonoBehaviour
             WeaponItem weaponItem = (WeaponItem)item;
             if (weaponItem.type == WeaponType.Melee)
                 return;
+            if(weaponItem.type == WeaponType.Grenade)
+                return;
             switch (slotState)
             {
                 case SlotState.Use:

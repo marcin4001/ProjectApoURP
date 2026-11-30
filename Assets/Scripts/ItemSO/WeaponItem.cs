@@ -17,5 +17,5 @@ public class WeaponItem : Item
 
 public enum WeaponType
 {
-    Rifle, HandGun, Melee
+    Rifle, HandGun, Melee, Grenade
 }

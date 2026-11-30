@@ -61,7 +61,7 @@ public class WeaponController : MonoBehaviour
             currentWeapon.InitAmmo();
         else
             currentWeapon.InitAmmoCombat();
-        if (currentWeapon != null && !currentWeapon.IsMelee())
+        if (currentWeapon != null && !currentWeapon.IsMelee() && !currentWeapon.IsGrenade())
         {
             currentWeapon.ShowAmmoInConsole();
         }

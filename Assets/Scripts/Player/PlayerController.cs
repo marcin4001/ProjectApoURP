@@ -22,6 +22,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float radiusPlayerCutWall = 3.5f;
     [SerializeField] private Transform handSocket;
     [SerializeField] private GameObject itemInHand;
+    [SerializeField] private GameObject explosionPrefab;
     [SerializeField] private Transform debugObject;
     [SerializeField] private bool block;
     [SerializeField] private bool stopFlag = false;
@@ -291,6 +292,9 @@ public class PlayerController : MonoBehaviour
             case WeaponType.Melee:
                 animationPlayer.ActiveBaseLayer();
                 break;
+            case WeaponType.Grenade:
+                animationPlayer.ActiveBaseLayer();
+                break;
             default:
                 animationPlayer.ActiveBaseLayer();
                 break;
@@ -409,6 +413,19 @@ public class PlayerController : MonoBehaviour
             }
             else
             {
+                if(weapon.IsGrenade())
+                {
+                    if (GameParam.instance.inCombat)
+                    {
+                        if (!CombatController.instance.PlayerHaveAp(3))
+                        {
+                            return;
+                        }
+                    }
+                    transform.rotation = Quaternion.LookRotation(point - transform.position);
+                    StartCoroutine(ThrowGrenade(enemy));
+                    return;
+                }
                 if(multishot)
                 {
                     if (weapon.OutOfAmmoMultishot())
@@ -538,6 +555,28 @@ public class PlayerController : MonoBehaviour
         weapon.RemoveAmmo(3);
         enemy.GetDamage(weapon.GetDamage(), false, false, true);
         //multishot = false;
+        if (GameParam.instance.inCombat)
+        {
+            StartCoroutine(AfterUseWeaponInCombat(3));
+        }
+    }
+
+    private IEnumerator ThrowGrenade(EnemyController enemy)
+    {
+        animationPlayer.Throw();
+        yield return new WaitForSeconds(2f);
+        HUDController.instance.RemoveCurrentItem();
+        EndUsingItem();
+        Vector3 explosionPos;
+        Vector3 dir = (enemy.transform.position - transform.position).normalized;
+        float distanceToEnemy = Vector3.Distance(transform.position, enemy.transform.position);
+        if (distanceToEnemy <= 2f)
+            explosionPos = enemy.transform.position + dir * 1f;
+        else
+            explosionPos = enemy.transform.position - dir * 1f;
+        explosionPos.y += 0.1f;
+        Instantiate(explosionPrefab, explosionPos, Quaternion.identity);
+        yield return new WaitForSeconds(1f);
         if (GameParam.instance.inCombat)
         {
             StartCoroutine(AfterUseWeaponInCombat(3));

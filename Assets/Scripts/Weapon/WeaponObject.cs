@@ -26,6 +26,8 @@ public class WeaponObject : MonoBehaviour
         Debug.Log("InitAmmo");
         if (weapon.type == WeaponType.Melee)
             return;
+        if (weapon.type == WeaponType.Grenade)
+            return;
         if (ammoSlot != null && !ammoSlot.IsEmpty())
         {
             if (ammoSlot.GetAmount() < currentAmmoInGun)
@@ -70,6 +72,8 @@ public class WeaponObject : MonoBehaviour
     {
         Debug.Log("InitAmmoCombat");
         if (weapon.type == WeaponType.Melee)
+            return;
+        if (weapon.type == WeaponType.Grenade)
             return;
         if (ammoSlot != null && !ammoSlot.IsEmpty())
             return;
@@ -135,6 +139,12 @@ public class WeaponObject : MonoBehaviour
     {
         if(weapon == null) return true;
         return weapon.type == WeaponType.Melee;
+    }
+
+    public bool IsGrenade()
+    {
+        if (weapon == null) return false;
+        return weapon.type == WeaponType.Grenade;
     }
 
     public float GetRange()

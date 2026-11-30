@@ -82,6 +82,8 @@ public class EnemyController : MonoBehaviour
                 animHuman.ActiveHandGunLayer();
             if(weaponType == WeaponType.Melee)
                 animHuman.ActiveBaseLayer();
+            if (weaponType == WeaponType.Grenade)
+                animHuman.ActiveBaseLayer();
             GetComponent<BoxCollider>().enabled = false;
         }
 

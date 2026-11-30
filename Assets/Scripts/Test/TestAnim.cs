@@ -19,6 +19,9 @@ public class TestAnim : MonoBehaviour
             case WeaponType.Rifle:
                 anim.ActiveRifleLayer();
                 break;
+            case WeaponType.Grenade:
+                anim.ActiveBaseLayer();
+                break;
         }
     }
 
