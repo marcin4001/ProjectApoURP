@@ -537,8 +537,8 @@ public class PlayerController : MonoBehaviour
     private IEnumerator Multishot(EnemyController enemy)
     {
         WeaponObject weapon = weaponController.GetCurrentWeapon();
-        
-        for(int i = 0; i < 5; i++)
+        SetBlock(true);
+        for (int i = 0; i < 5; i++)
         {
             animationPlayer.Shot();
             if (i == 0)
@@ -563,6 +563,8 @@ public class PlayerController : MonoBehaviour
 
     private IEnumerator ThrowGrenade(EnemyController enemy)
     {
+        SetBlock(true);
+        WeaponObject weapon = weaponController.GetCurrentWeapon();
         animationPlayer.Throw();
         yield return new WaitForSeconds(2f);
         HUDController.instance.RemoveCurrentItem();
@@ -576,10 +578,46 @@ public class PlayerController : MonoBehaviour
             explosionPos = enemy.transform.position - dir * 1f;
         explosionPos.y += 0.1f;
         Instantiate(explosionPrefab, explosionPos, Quaternion.identity);
-        yield return new WaitForSeconds(1f);
+        
+        yield return new WaitForSeconds(0.3f);
+        Collider[] hitColliders = Physics.OverlapSphere(explosionPos, 3f);
+        foreach (Collider hit in hitColliders)
+        {
+            EnemyController enemyHit = hit.GetComponent<EnemyController>();
+
+            if(enemyHit != null)
+            {
+                if(!enemyHit.IsDeath())enemyHit.GetDamage(weapon.GetDamage(), false, false, false, true);
+            }
+
+            PlayerController playerHit = hit.GetComponent<PlayerController>();
+            if(playerHit != null)
+            {
+                PlayerStats.instance.RemoveHealthPoint(weapon.GetDamage() * 2);
+                HUDController.instance.AddConsolelog($"CRITICAL HIT! You lose {weapon.GetDamage() * 2}");
+                HUDController.instance.AddConsolelog("point(s).");
+                if (!PlayerStats.instance.isDeath())
+                {
+                    TakeDamage();
+                }
+                else
+                {
+                    SetDeathState();
+                    CombatController.instance.DeathPlayer();
+                    yield break;
+                }
+            }
+        }
+        
         if (GameParam.instance.inCombat)
         {
             StartCoroutine(AfterUseWeaponInCombat(3));
+        }
+        else
+        {
+            yield return new WaitForSeconds(1f);
+            CombatController.instance.SetGroup(enemy.GetGroup());
+            CombatController.instance.StartCombat(false);
         }
     }
 

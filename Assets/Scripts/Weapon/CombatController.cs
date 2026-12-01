@@ -1,6 +1,7 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Xml.Serialization;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.SceneManagement;
@@ -128,6 +129,13 @@ public class CombatController : MonoBehaviour
                 enemy.SetActiveAgent(true);
             enemies[currentIndex].StartTurn();
         }
+    }
+
+    public void DeathPlayer()
+    {
+        GameParam.instance.inCombat = false;
+        HUDController.instance.HideFightPanel();
+        StartCoroutine(AfterDeath());
     }
 
     public void RemoveAP(int point)
@@ -314,6 +322,12 @@ public class CombatController : MonoBehaviour
             isCrit = true;
             return baseDamage * 2;
         }
+    }
+
+    public int GetCritDamage(int baseDamage, out bool isCrit)
+    {
+        isCrit = true;
+        return baseDamage * 2;
     }
 
     private IEnumerator AfterDeath()

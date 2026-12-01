@@ -299,7 +299,7 @@ public class EnemyController : MonoBehaviour
         meshPos.position = newPosition;
     }
 
-    public void GetDamage(int point, bool rawDamage = false, bool meleeWeapon = false, bool multishot = false)
+    public void GetDamage(int point, bool rawDamage = false, bool meleeWeapon = false, bool multishot = false, bool onlyCrit = false)
     {
         bool isCrit = false;
         int pointDamage = CombatController.instance.CalculateDamagePlayer(point, out isCrit);
@@ -309,6 +309,8 @@ public class EnemyController : MonoBehaviour
             pointDamage = CombatController.instance.CalculateDamagePlayerMelee(point, out isCrit);
         if(multishot)
             pointDamage = CombatController.instance.CalculateDamageMultiPlayer(point, out isCrit);
+        if(onlyCrit)
+            pointDamage = CombatController.instance.GetCritDamage(point, out isCrit);
         healthPoint -= pointDamage;
         if(pointDamage <= 0)
         {
@@ -328,7 +330,7 @@ public class EnemyController : MonoBehaviour
             }
         }
         
-        if (!GameParam.instance.inCombat)
+        if (!GameParam.instance.inCombat && !onlyCrit)
         {
             StartCoroutine(TriggerCombat());
         }
@@ -482,6 +484,10 @@ public class EnemyController : MonoBehaviour
         idEnemy = Random.Range(0, 10000);
     }
 
+    public EnemyGroup GetGroup()
+    {
+        return group;
+    }
     //void Update()
     //{
     //    if(isDebug)
