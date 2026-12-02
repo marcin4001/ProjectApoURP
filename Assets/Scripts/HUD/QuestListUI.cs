@@ -152,7 +152,6 @@ public class QuestListUI : MonoBehaviour
     private void CreateCurrentQuestList()
     {
         string startText = "Current Quests";
-        //loc.Collect(startText);
         string questList = $"{separator}\n{loc.LoadTranslate(startText)}\n{separator}\n";
         List<Quest> quests = QuestController.instance.GetQuests();
         List<Quest> currentQuest = quests.FindAll(x => !x.complete && !x.hidden);
@@ -176,7 +175,6 @@ public class QuestListUI : MonoBehaviour
     private void CreateCompleteQuestList()
     {
         string startText = "Complete Quests";
-        //loc.Collect(startText);
         string questList = $"{separator}\n{loc.LoadTranslate(startText)}\n{separator}\n";
         List<Quest> quests = QuestController.instance.GetQuests();
         List<Quest> completeQuest = quests.FindAll(x => x.complete && !x.hidden);
