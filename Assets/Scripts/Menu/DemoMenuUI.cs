@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.IO;
 using Steamworks;
 using TMPro;
@@ -45,6 +46,7 @@ public class DemoMenuUI : MonoBehaviour
     [SerializeField] private TextMeshProUGUI creditsText;
     [SerializeField] private TextMeshProUGUI quitText;
     [SerializeField] private TextMeshProUGUI joinText;
+    [SerializeField] private List<SlotItem> startInv = new List<SlotItem>();
     private MainInputSystem inputActions;
     private StatsPanelMenu statsPanelMenu;
     private LocalizationCollector loc;
@@ -131,7 +133,13 @@ public class DemoMenuUI : MonoBehaviour
         GameParam.instance.SetStartParam();
         GameParam.instance.inDemo = inDemo;
         if (Inventory.instance != null)
+        {
             Inventory.instance.Clear();
+            foreach(SlotItem item in startInv)
+            {
+                Inventory.instance.AddItem(item);
+            }
+        }
         //PickUpObjList.instance.CopyList();
         PickUpObjList.instance.Clear();
         KilledEnemiesList.instance.ClearList();
