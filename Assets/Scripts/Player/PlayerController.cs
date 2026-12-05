@@ -566,7 +566,9 @@ public class PlayerController : MonoBehaviour
         SetBlock(true);
         WeaponObject weapon = weaponController.GetCurrentWeapon();
         animationPlayer.Throw();
-        yield return new WaitForSeconds(2f);
+        yield return new WaitForSeconds(0.8f);
+        RemoveItemInHand();
+        yield return new WaitForSeconds(1.2f);
         HUDController.instance.RemoveCurrentItem();
         EndUsingItem();
         Vector3 explosionPos;
