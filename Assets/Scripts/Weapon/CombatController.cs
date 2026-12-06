@@ -22,6 +22,7 @@ public class CombatController : MonoBehaviour
     private PlayerController player;
     private List<GameObject> debugSlots = new List<GameObject>();
     private bool getDamage;
+    private LocalizationCollector loc;
 
     private void Awake()
     {
@@ -31,6 +32,7 @@ public class CombatController : MonoBehaviour
     private void Start()
     {
         player = FindFirstObjectByType<PlayerController>();
+        loc = new LocalizationCollector();
     }
 
     public void StartCombat(bool firstPlayer)
@@ -67,6 +69,7 @@ public class CombatController : MonoBehaviour
                 enemy.SetActiveAgent(true);
             currentIndex = 0;
             enemies[currentIndex].StartTurn();
+            ShowZeroAP();
         }
     }
 
@@ -83,6 +86,7 @@ public class CombatController : MonoBehaviour
         if (currentIndex < 0)
         {
             skipTurnPlayer = true;
+            ShowZeroAP();
             NextTurn();
         }
     }
@@ -157,6 +161,7 @@ public class CombatController : MonoBehaviour
         if(actionPoint <= 0)
         {
             HUDController.instance.AddConsolelogWarning("Your turn has ended.");
+            ShowAp();
             actionPoint = 0;
             NextTurn();
         }
@@ -165,12 +170,24 @@ public class CombatController : MonoBehaviour
 
     public void ShowAp()
     {
-        string result = "AP: ";
+        string result = $"{loc.LoadTranslate("AP:")} ";
+        if(actionPoint == 0)
+        {
+            HUDController.instance.SetAPCounterText(result);
+            return;
+        }
         for (int i = 0; i < actionPoint; i++)
         {
             result += "■ ";
         }
-        HUDController.instance.AddConsolelogWarning(result);
+        //HUDController.instance.AddConsolelogWarning(result);
+        HUDController.instance.SetAPCounterText(result);
+    }
+
+    public void ShowZeroAP()
+    {
+        string result = $"{loc.LoadTranslate("AP:")} ";
+        HUDController.instance.SetAPCounterText(result);
     }
     
     public bool PlayerHaveAP()

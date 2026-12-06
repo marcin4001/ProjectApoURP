@@ -6,6 +6,7 @@ using System.Linq;
 using System;
 using System.Collections;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
 
 public class HUDController : MonoBehaviour
 {
@@ -49,6 +50,8 @@ public class HUDController : MonoBehaviour
     [Header("Fight Panel")]
     [SerializeField] private GameObject fightPanel;
     [SerializeField] private TextMeshProUGUI fightText;
+    [SerializeField] private GameObject apCounter;
+    [SerializeField] private TextMeshProUGUI apCounterText;
     [Header("Quest")]
     [SerializeField] private TextMeshProUGUI questText;
     [Header("Level")]
@@ -114,6 +117,8 @@ public class HUDController : MonoBehaviour
             skipButton.onClick.AddListener(OnClickSkip);
         if(fightPanel != null)
             fightPanel.SetActive(false);
+        if(apCounter != null) 
+            apCounter.SetActive(false);
         if(newLevelBtn != null)
         {
             newLevelBtn.onClick.AddListener(OnNewLevelClick);
@@ -673,12 +678,22 @@ public class HUDController : MonoBehaviour
     {
         if(fightPanel != null)
             fightPanel.SetActive(true);
+        if(apCounter != null) 
+            apCounter.SetActive(true);
     }
 
     public void HideFightPanel()
     {
         if (fightPanel != null)
             fightPanel.SetActive(false);
+        if (apCounter != null)
+            apCounter.SetActive(false);
+    }
+
+    public void SetAPCounterText(string value)
+    {
+        if(apCounterText != null)
+            apCounterText.text = value;
     }
 
     public void OnNewLevelClick()
