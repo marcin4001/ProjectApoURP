@@ -581,8 +581,24 @@ public class HUDController : MonoBehaviour
         if (string.IsNullOrEmpty(log))
             return;
 
+        if (log.Length > 26)
+        {
+            int splitIndex = log.LastIndexOf(' ', 26);
+
+            if (splitIndex > 0)
+            {
+                string first = log.Substring(0, splitIndex);
+                string second = log.Substring(splitIndex + 1);
+
+                AddConsolelog(first);
+                AddConsolelog(second);
+
+                return;
+            }
+        }
+
         consoleLogs.Add(log);
-        loc.Collect(log);
+        //loc.Collect(log);
 
         List<string> displayedLogs;
         if (consoleLogs.Count > 7)

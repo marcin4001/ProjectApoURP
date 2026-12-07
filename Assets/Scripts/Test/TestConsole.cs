@@ -5,9 +5,7 @@ public class TestConsole : MonoBehaviour
     [SerializeField] private string log;
     void Update()
     {
-        if (!GameParam.instance.inDev)
-            return;
-        if (Input.GetKeyUp(KeyCode.Return))
+        if (Input.GetKeyUp(KeyCode.O))
         {
             HUDController.instance.AddConsolelog(log);
         }
