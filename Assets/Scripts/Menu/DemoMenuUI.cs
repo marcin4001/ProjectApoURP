@@ -23,15 +23,19 @@ public class DemoMenuUI : MonoBehaviour
     [SerializeField] private Button englishBtn;
     [SerializeField] private Button polishBtn;
     [SerializeField] private Button russianBtn;
+    [SerializeField] private Button italianBtn;
     [SerializeField] private Image englishImg;
     [SerializeField] private Image polishImg;
     [SerializeField] private Image russianImg;
+    [SerializeField] private Image italianImg;
     [SerializeField] private Sprite englishActiveSprite;
     [SerializeField] private Sprite polishActiveSprite;
     [SerializeField] private Sprite russianActiveSprite;
+    [SerializeField] private Sprite italianActiveSprite;
     [SerializeField] private Sprite englishDeactiveSprite;
     [SerializeField] private Sprite polishDeactiveSprite;
     [SerializeField] private Sprite russianDeactiveSprite;
+    [SerializeField] private Sprite italianDeactiveSprite;
     [SerializeField] private int indexTheme = 0;
     [SerializeField] private bool inDemo = false;
     [SerializeField] private string guideURL = "https://drive.google.com/file/d/1cEXWEQmxcKytIYpjPMdWPtfHDkKfMPUp/view?usp=sharing";
@@ -89,6 +93,7 @@ public class DemoMenuUI : MonoBehaviour
         englishBtn.onClick.AddListener(OnClickEnglish);
         polishBtn.onClick.AddListener(OnClickPolish);
         russianBtn.onClick.AddListener(OnClickRussian);
+        italianBtn.onClick.AddListener(OnClickItalian);
         GameParam.instance.mainMusicVolume = PlayerPrefs.GetFloat("mainMusicVolume", 1f);
         GameParam.instance.sfxVolume = PlayerPrefs.GetFloat("sfxVolume", 1f);
         steamButton.onClick.AddListener(OnClickSteam);
@@ -105,6 +110,8 @@ public class DemoMenuUI : MonoBehaviour
             OnClickPolish();
         else if(language == 2)
             OnClickRussian();
+        else if(language == 3)
+            OnClickItalian();
     }
 
     public void SetLocText()
@@ -223,6 +230,7 @@ public class DemoMenuUI : MonoBehaviour
         englishImg.overrideSprite = englishActiveSprite;
         polishImg.overrideSprite = polishDeactiveSprite;
         russianImg.overrideSprite = russianDeactiveSprite;
+        italianImg.overrideSprite = italianDeactiveSprite;
         PlayerPrefs.SetInt("Language", 0);
         PlayerPrefs.Save();
         SetLocText();
@@ -233,6 +241,7 @@ public class DemoMenuUI : MonoBehaviour
         polishImg.overrideSprite = polishActiveSprite;
         englishImg.overrideSprite = englishDeactiveSprite;
         russianImg.overrideSprite = russianDeactiveSprite;
+        italianImg.overrideSprite = italianDeactiveSprite;
         PlayerPrefs.SetInt("Language", 1);
         PlayerPrefs.Save();
         SetLocText();
@@ -243,7 +252,19 @@ public class DemoMenuUI : MonoBehaviour
         russianImg.overrideSprite = russianActiveSprite;
         englishImg.overrideSprite = englishDeactiveSprite;
         polishImg.overrideSprite = polishDeactiveSprite;
+        italianImg.overrideSprite = italianDeactiveSprite;
         PlayerPrefs.SetInt("Language", 2);
+        PlayerPrefs.Save();
+        SetLocText();
+    }
+
+    public void OnClickItalian()
+    {
+        russianImg.overrideSprite = russianDeactiveSprite;
+        englishImg.overrideSprite = englishDeactiveSprite;
+        polishImg.overrideSprite = polishDeactiveSprite;
+        italianImg.overrideSprite = italianActiveSprite;
+        PlayerPrefs.SetInt("Language", 3);
         PlayerPrefs.Save();
         SetLocText();
     }

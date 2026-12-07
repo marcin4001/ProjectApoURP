@@ -32,6 +32,14 @@ public class LocalizationCollector
         );
     }
 
+    public void LoadFileIT()
+    {
+        filePath = Path.Combine(
+            Application.streamingAssetsPath,
+            "translationsIT.csv"
+        );
+    }
+
     private void CreateFileIfNeeded()
     {
         if (!File.Exists(filePath))
@@ -93,6 +101,8 @@ public class LocalizationCollector
             LoadFilePL();
         if (language == 2)
             LoadFileRUS();
+        if (language == 3)
+            LoadFileIT();
         if (!File.Exists(filePath))
             return englishText;
         List<string> records = ReadCsvRecords();

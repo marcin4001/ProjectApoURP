@@ -580,15 +580,17 @@ public class HUDController : MonoBehaviour
     {
         if (string.IsNullOrEmpty(log))
             return;
-
-        if (log.Length > 26)
+        //loc.Collect(log);
+        int lang = PlayerPrefs.GetInt("Language", 0);
+        string logTrans = loc.LoadTranslate(log);
+        if (logTrans.Length > 26 && lang > 2)
         {
-            int splitIndex = log.LastIndexOf(' ', 26);
+            int splitIndex = logTrans.LastIndexOf(' ', 26);
 
             if (splitIndex > 0)
             {
-                string first = log.Substring(0, splitIndex);
-                string second = log.Substring(splitIndex + 1);
+                string first = logTrans.Substring(0, splitIndex);
+                string second = logTrans.Substring(splitIndex + 1);
 
                 AddConsolelog(first);
                 AddConsolelog(second);
@@ -596,10 +598,10 @@ public class HUDController : MonoBehaviour
                 return;
             }
         }
-
-        consoleLogs.Add(log);
-        //loc.Collect(log);
-
+        else
+        {
+            consoleLogs.Add(logTrans);
+        }
         List<string> displayedLogs;
         if (consoleLogs.Count > 7)
         {
@@ -613,8 +615,8 @@ public class HUDController : MonoBehaviour
         consoleText.text = string.Empty;
         foreach(string newLog in displayedLogs)
         {
-            string logTrans = loc.LoadTranslate(newLog);
-            consoleText.text += $"{logTrans}\n";
+            //string logTrans = loc.LoadTranslate(newLog);
+            consoleText.text += $"{newLog}\n";
         }
     }
 
@@ -624,8 +626,9 @@ public class HUDController : MonoBehaviour
             return;
         
         string logNew = $"<color=#FFB000>{log}</color>";
+        string logTrans = loc.LoadTranslate(logNew);
         //loc.Collect(logNew);
-        consoleLogs.Add(logNew);
+        consoleLogs.Add(logTrans);
         List<string> displayedLogs;
         if (consoleLogs.Count > 7)
         {
@@ -639,8 +642,8 @@ public class HUDController : MonoBehaviour
         consoleText.text = string.Empty;
         foreach (string newLog in displayedLogs)
         {
-            string logTrans = loc.LoadTranslate(newLog);
-            consoleText.text += $"{logTrans}\n";
+            //string logTrans = loc.LoadTranslate(newLog);
+            consoleText.text += $"{newLog}\n";
         }
     }
 
@@ -655,8 +658,8 @@ public class HUDController : MonoBehaviour
         consoleText.text = string.Empty;
         foreach (string newLog in displayedLogs)
         {
-            string logTrans = loc.LoadTranslate(newLog);
-            consoleText.text += $"{logTrans}\n";
+            //string logTrans = loc.LoadTranslate(newLog);
+            consoleText.text += $"{newLog}\n";
         }
     }
 
@@ -671,8 +674,8 @@ public class HUDController : MonoBehaviour
         consoleText.text = string.Empty;
         foreach (string newLog in displayedLogs)
         {
-            string logTrans = loc.LoadTranslate(newLog);
-            consoleText.text += $"{logTrans}\n";
+            //string logTrans = loc.LoadTranslate(newLog);
+            consoleText.text += $"{newLog}\n";
         }
     }
 
