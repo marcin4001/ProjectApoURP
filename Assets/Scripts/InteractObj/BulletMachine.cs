@@ -61,7 +61,7 @@ public class BulletMachine : MonoBehaviour, IUsableObj
         HUDController.instance.AddConsolelog("You got 1 random round");
         if (miscItem.isAmmo)
         {
-            WeaponObject weapon = WeaponController.instance.GetWeaponByAmmo(items[randomItem].GetItem().id);
+            WeaponObject weapon = WeaponController.instance.GetCurrentWeapon();
             if (weapon != null)
                 weapon.UpdateAmmoSlot();
         }

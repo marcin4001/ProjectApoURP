@@ -77,6 +77,7 @@ public class WeaponController : MonoBehaviour
 
     public void SetEmptyCurrentWeapon()
     {
+        Debug.Log("Set Empty weapon");
         currentWeapon = null;
         HideAllWeapons();
     }
