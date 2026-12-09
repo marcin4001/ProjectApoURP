@@ -524,6 +524,10 @@ public class HUDController : MonoBehaviour
                 player.ShowWeapon(null);
                 player.SpawnItemInHand(item);
             }
+            else
+            {
+                player.ShowWeapon(null);
+            }
             
         }
         slotStateText.text = loc.LoadTranslate(slotState.ToString());

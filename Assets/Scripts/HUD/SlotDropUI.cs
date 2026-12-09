@@ -85,7 +85,6 @@ public class SlotDropUI : MonoBehaviour, IDropHandler
                     }
                     else
                     {
-                        Debug.Log("item1 != item2");
                         if (slot2.GetItem() is MiscItem)
                         {
                             MiscItem miscItem = (MiscItem)slot2.GetItem();
