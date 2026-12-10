@@ -160,7 +160,7 @@ public class PlayerStats : MonoBehaviour
         return $"{loc.LoadTranslate(nameText)}: {loc.LoadTranslate(thomas)}\n{loc.LoadTranslate(healthText)}: {healthPoint}/{healthPointMax}\n" +
             $"{loc.LoadTranslate(radLvl)}: {radLevel}/{radLevelMax}\n{loc.LoadTranslate(dayText)}: {GameParam.instance.day}\n" +
             $"{loc.LoadTranslate(lvlText)}: {GameParam.instance.level}\nEXP: {GameParam.instance.exp}/{GameParam.instance.expToNextLevel}\n" +
-            $"{loc.LoadTranslate(armorDefText)}: {armorDef}\n" +
+            $"{loc.LoadTranslate(armorDefText)}: {armorDef}%\n" +
             $"STR:{strength}\tDEX:{dexterity}\n" +
             $"TEC:{technical}\tPER:{perception}";
     }

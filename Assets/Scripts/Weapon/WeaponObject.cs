@@ -51,8 +51,7 @@ public class WeaponObject : MonoBehaviour
             return;
         }
         ammoSlot = Inventory.instance.GetSlot(weapon.idAmmo);
-        //if(ammoSlot == null || ammoSlot.IsEmpty())
-        //    ammoSlot = HUDController.instance.GetSlotById(weapon.idAmmo);
+
         if (ammoSlot.GetAmount() <= weapon.ammoMax)
         {
             currentAmmoInGun = ammoSlot.GetAmount();
