@@ -243,13 +243,11 @@ public class CombatController : MonoBehaviour
         if (critChance > chanceToCrit)
         {
             int defenceDamage = Mathf.FloorToInt(baseDamage * (PlayerClothes.instance.GetDefence() / 100f));
-            Debug.Log("Defence Damage: " +  defenceDamage);
             return baseDamage - defenceDamage;
         }
         else
         {
             int defenceDamage = Mathf.FloorToInt((baseDamage * 2) * (PlayerClothes.instance.GetDefence() / 100f));
-            Debug.Log("Defence Damage: " + defenceDamage);
             isCrit = true;
             return (baseDamage * 2) - defenceDamage;
         }
