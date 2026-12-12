@@ -41497,6 +41497,7 @@ MonoBehaviour:
   isDeathParam: isDeath
   punchParam: Punch
   pickUpBodyParam: PickUpBody
+  throwParam: Throw
   handGunLayer: HandGun
   rifleLayer: Rifle
   doorInteractTime: 1
@@ -68715,13 +68716,35 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6432301870928954988, guid: 0c712f8294dea3e4aa2100f3aded0f9c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 9191451940657781568}
   m_SourcePrefab: {fileID: 100100000, guid: 0c712f8294dea3e4aa2100f3aded0f9c, type: 3}
 --- !u!4 &9191451940657781566 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5913209630468431062, guid: 0c712f8294dea3e4aa2100f3aded0f9c, type: 3}
   m_PrefabInstance: {fileID: 9191451940657781565}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &9191451940657781567 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6432301870928954988, guid: 0c712f8294dea3e4aa2100f3aded0f9c, type: 3}
+  m_PrefabInstance: {fileID: 9191451940657781565}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &9191451940657781568
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9191451940657781567}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0728313f411321b48ad74d8144db2dc9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  nameObject: VHS Tape
+  isNPC: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

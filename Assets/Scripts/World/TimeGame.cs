@@ -25,7 +25,7 @@ public class TimeGame : MonoBehaviour
 
     void Update()
     {
-        currentTime += (Time.deltaTime / 60);
+        currentTime += (Time.deltaTime / 90);
         if (currentTime >= 24f)
         {
             currentTime -= 24f;
