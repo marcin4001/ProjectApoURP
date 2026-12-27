@@ -130,8 +130,9 @@ public class Cabinet : MonoBehaviour, IUsableObj
 
     public void ShowUnlockedMessage()
     {
-        string newName = char.ToUpper(cabinetName[0]) + cabinetName.Substring(1);
-        HUDController.instance.AddConsolelog($"{newName} is not locked.");
+        HUDController.instance.AddConsolelog("This item doesn’t fit.");
+        //string newName = char.ToUpper(cabinetName[0]) + cabinetName.Substring(1);
+        //HUDController.instance.AddConsolelog($"{newName} is not locked.");
     }
 
     public List<SlotItem> GetItems()
