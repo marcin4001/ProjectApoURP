@@ -736,6 +736,14 @@ public class PlayerController : MonoBehaviour
 
     private void ChangeActionState(InputAction.CallbackContext ctx)
     {
+        if (StoveMenu.instance != null)
+        {
+            if (StoveMenu.instance.IsActive())
+            {
+                StoveMenu.instance.Hide();
+                return;
+            }
+        }
         if (block || inMenu)
             return;
         if (mousePosition.x < 0 || mousePosition.x > Screen.width || mousePosition.y < 0 || mousePosition.y > Screen.height)
@@ -745,6 +753,7 @@ public class PlayerController : MonoBehaviour
             EndUsingItem();
             return;
         }
+        
         if (HUDController.instance.PointerOnHUD())
             return;
         layer = layerUseLook;
@@ -843,6 +852,21 @@ public class PlayerController : MonoBehaviour
         }
         if (currentCoroutine != null)
             StopCoroutine(currentCoroutine);
+        if(usable is Stove)
+        {
+            Stove stove = (Stove)usable;
+            if (stove.CheckLeastTwoOptions())
+            {
+                agent.isStopped = true;
+                animationPlayer.SetSpeedLocomotion(0f);
+                animationPlayer.SetIsRun(false);
+                agent.speed = moveSpeed;
+                isMoving = false;
+                isRun = false;
+                StoveMenu.instance.Show(stove);
+                return;
+            }
+        }
         float distnceToObject = Vector3.Distance(transform.position, obj.transform.position);
         distnceToObject = Mathf.Round(distnceToObject * 10f) / 10f;
         Debug.Log($"distnceToObject: {distnceToObject}");
@@ -859,6 +883,24 @@ public class PlayerController : MonoBehaviour
         agent.isStopped = true;
         animationPlayer.SetSpeedLocomotion(0f);
         StartCoroutine(InteractAction(usable));
+    }
+
+    public void UseStove(Stove stove)
+    {
+        float distnceToObject = Vector3.Distance(transform.position, stove.transform.position);
+        distnceToObject = Mathf.Round(distnceToObject * 10f) / 10f;
+        Debug.Log($"distnceToObject: {distnceToObject}");
+        if (distnceToObject > maxDistance)
+        {
+            currentSelectObj = stove;
+            agent.isStopped = false;
+            moveTarget = currentSelectObj.GetNearPoint();
+            currentCoroutine = StartCoroutine(MoveTask());
+            return;
+        }
+        agent.isStopped = true;
+        animationPlayer.SetSpeedLocomotion(0f);
+        StartCoroutine(InteractAction(stove));
     }
 
     private void LookObject(GameObject obj)

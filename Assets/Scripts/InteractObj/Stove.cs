@@ -14,6 +14,7 @@ public class Stove : MonoBehaviour, IUsableObj
     [SerializeField] private bool withoutbattery = false;
     [SerializeField] private GameObject batteryObj;
     [SerializeField] private int questID;
+    [SerializeField] private int options = 0;
     private PlayerController player;
     private AudioSource source;
     void Start()
@@ -55,6 +56,11 @@ public class Stove : MonoBehaviour, IUsableObj
             HUDController.instance.AddConsolelog("The stove has no power.");
             return;
         }
+        if(options == 1)
+        {
+            StartCoroutine(CookingFish());
+            return;
+        }
         if (!Inventory.instance.PlayerHaveItem(rawMeatItem.id))
         {
             if(Inventory.instance.PlayerHaveItem(rawFishItem.id))
@@ -88,6 +94,7 @@ public class Stove : MonoBehaviour, IUsableObj
         if(source != null)
             source.Stop();
         SteamAchievements.Add("NEW_ACHIEVEMENT_1_2");
+        options = 0;
     }
 
     private IEnumerator CookingFish()
@@ -108,6 +115,27 @@ public class Stove : MonoBehaviour, IUsableObj
         player.SetBlock(false);
         if (source != null)
             source.Stop();
+        options = 0;
+    }
+
+    public bool CheckLeastTwoOptions()
+    {
+        int result = 0;
+        if (Inventory.instance.PlayerHaveItem(rawMeatItem.id))
+            result += 1;
+        if (Inventory.instance.PlayerHaveItem(rawFishItem.id))
+            result += 1;
+        return result >= 2;
+    }
+
+    public void SetMeatOption()
+    {
+        options = 0;
+    }
+
+    public void SetFishOption()
+    {
+        options = 1;
     }
 
     public void InsertBattery()

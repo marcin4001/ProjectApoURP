@@ -91,6 +91,12 @@ public class EscController : MonoBehaviour
             return;
         }
 
+        if(StoveMenu.instance.IsActive())
+        {
+            StoveMenu.instance.Hide();
+            return;
+        }
+
         if (PauseMenuDemo.instance.GetActive()) 
         {
             if(MessagePanel.instance.GetActive())

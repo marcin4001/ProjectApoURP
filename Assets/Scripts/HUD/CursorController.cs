@@ -431,4 +431,9 @@ public class CursorController : MonoBehaviour
             chanceText.text = "";
         }
     }
+
+    public Vector2 GetMousePos()
+    { 
+        return mousePosition;
+    }
 }
