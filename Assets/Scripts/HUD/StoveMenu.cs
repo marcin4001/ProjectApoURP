@@ -37,6 +37,7 @@ public class StoveMenu : MonoBehaviour
         menuRect.position = CursorController.instance.GetMousePos();
         active = true;
         playerController.SetInMenu(true);
+        CameraMovement.instance.SetBlock(true);
     }
 
     public void Hide()
@@ -45,6 +46,7 @@ public class StoveMenu : MonoBehaviour
         background.SetActive(false);
         active = false;
         playerController.SetInMenu(false);
+        CameraMovement.instance.SetBlock(false);
         stoveObj = null;
     }
 
